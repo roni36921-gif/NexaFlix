@@ -1,1 +1,571 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>KR EARNING - Play & Rewards</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#090812;--card:#151326;--purple:#8b5cf6;
+--pink:#c026d3;--text:#fff;--muted:#9994b5;
+--border:#292440;--green:#22c55e
+}
+body{
+background:var(--bg);color:var(--text);
+font-family:Inter,sans-serif;padding-bottom:85px
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.header{
+height:65px;padding:0 18px;display:flex;
+align-items:center;justify-content:space-between;
+background:#100e1d;border-bottom:1px solid var(--border);
+position:sticky;top:0;z-index:10
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+.avatar{
+width:37px;height:37px;border-radius:50%;
+background:linear-gradient(135deg,#8b5cf6,#c026d3);
+display:grid;place-items:center;font-weight:900
+}
+.container{max-width:1050px;margin:auto;padding:18px}
+.welcome{margin:12px 0 20px}
+.welcome small{color:var(--muted);font-size:11px}
+.welcome h1{font-size:25px;margin-top:6px}
+.welcome h1 span{color:var(--purple)}
+.hero{
+padding:23px;border-radius:15px;
+background:linear-gradient(120deg,#39216e,#17132e 75%);
+border:1px solid #57418d;margin-bottom:20px;
+position:relative;overflow:hidden
+}
+.hero small{color:#d6c4ff;font-size:10px;font-weight:800;letter-spacing:2px}
+.hero h2{font-size:25px;margin:12px 0 7px}
+.hero p{font-size:11px;color:#ddd;line-height:1.7}
+.hero-icon{font-size:52px;margin-top:12px}
+.stats{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;margin-bottom:25px
+}
+.stat{
+background:var(--card);border:1px solid var(--border);
+padding:17px;border-radius:12px
+}
+.stat-icon{font-size:22px}
+.stat p{font-size:10px;color:var(--muted);margin-top:12px}
+.stat h2{font-size:23px;margin-top:5px}
+.section-head{
+display:flex;align-items:center;justify-content:space-between;
+margin:24px 0 14px
+}
+.section-head h2{font-size:17px}
+.section-head span{font-size:10px;color:var(--purple)}
+.task{
+background:var(--card);border:1px solid var(--border);
+padding:15px;border-radius:12px;margin-bottom:12px
+}
+.task-top{display:flex;justify-content:space-between;gap:10px}
+.task h3{font-size:14px;margin-bottom:7px}
+.task p{font-size:11px;color:var(--muted);line-height:1.6}
+.reward{
+color:#d7b8ff;font-size:11px;font-weight:800;
+white-space:nowrap
+}
+.task button,.primary{
+border:0;background:linear-gradient(100deg,#7c3aed,#c026d3);
+color:white;padding:11px 15px;border-radius:7px;
+font-size:11px;font-weight:800
+}
+.task button{margin-top:14px;width:100%}
+.status{
+display:inline-block;margin-top:10px;font-size:9px;
+padding:5px 8px;border-radius:5px;background:#342b51;color:#d7b8ff
+}
+.status.approved{background:#123a2b;color:#4ade80}
+.status.rejected{background:#451d27;color:#fb7185}
+.card{
+background:var(--card);border:1px solid var(--border);
+padding:18px;border-radius:12px;margin-bottom:14px
+}
+.card h3{font-size:15px;margin-bottom:12px}
+.card p{font-size:11px;color:var(--muted);line-height:1.8}
+.profile{
+display:flex;align-items:center;gap:13px
+}
+.profile .avatar{width:50px;height:50px;font-size:20px}
+.field{
+width:100%;background:#0d0b18;border:1px solid var(--border);
+color:white;padding:13px;border-radius:7px;
+margin:8px 0;outline:none;font-size:12px
+}
+.field:focus{border-color:var(--purple)}
+textarea.field{min-height:90px;resize:vertical}
+.bottom{
+position:fixed;bottom:0;left:0;width:100%;height:68px;
+background:#100e1d;border-top:1px solid var(--border);
+display:flex;justify-content:space-around;align-items:center;
+z-index:20
+}
+.nav{
+background:none;border:0;color:#85809f;
+display:flex;flex-direction:column;align-items:center;gap:4px;
+font-size:9px
+}
+.nav b{font-size:20px}
+.nav.active{color:#b58aff}
+.modal{
+position:fixed;inset:0;background:#000d;z-index:50;
+display:flex;align-items:center;justify-content:center;padding:15px
+}
+.modal-box{
+width:100%;max-width:400px;background:#171428;
+border:1px solid var(--border);padding:23px;border-radius:14px;
+position:relative
+}
+.modal-box h2{font-size:21px;margin-bottom:15px}
+.close{
+position:absolute;right:15px;top:12px;
+background:none;color:white;border:0;font-size:24px
+}
+.modal-box .primary{width:100%;margin-top:10px}
+.message{font-size:11px;color:#bda7ff;margin-top:10px;line-height:1.6}
+footer{text-align:center;color:#625d78;padding:25px;font-size:10px}
+@media(min-width:700px){
+.stats{grid-template-columns:repeat(4,1fr)}
+.task-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.task{margin:0}
+.hero{padding:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="logo">KR <span>EARNING</span></div>
+<div class="profile">
+<div id="headerName" style="font-size:10px;color:#aaa">Guest</div>
+<div class="avatar">KR</div>
+</div>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="homePage">
+
+<div class="welcome">
+<small>WELCOME TO KR EARNING</small>
+<h1>Hello, <span id="welcomeName">Guest!</span></h1>
+</div>
+
+<div class="hero">
+<small>YOUR REWARD JOURNEY</small>
+<h2>Complete Tasks.<br>Collect Points.</h2>
+<p>Explore available tasks, submit your work and collect points after verification.</p>
+<div class="hero-icon">🎮 🏆</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<div class="stat-icon">🪙</div>
+<p>MY COINS</p>
+<h2 id="coinBalance">0</h2>
+</div>
+<div class="stat">
+<div class="stat-icon">📋</div>
+<p>AVAILABLE TASKS</p>
+<h2 id="taskCount">0</h2>
+</div>
+<div class="stat">
+<div class="stat-icon">⏳</div>
+<p>PENDING TASKS</p>
+<h2 id="pendingCount">0</h2>
+</div>
+<div class="stat">
+<div class="stat-icon">🏆</div>
+<p>APPROVED TASKS</p>
+<h2 id="approvedCount">0</h2>
+</div>
+</div>
+
+<div class="section-head">
+<h2>🔥 Featured Tasks</h2>
+<span>Earn Points</span>
+</div>
+<div id="homeTasks" class="task-list">
+<p class="message">Loading tasks...</p>
+</div>
+
+</section>
+
+<!-- TASKS -->
+<section id="tasksPage" class="hidden">
+<div class="section-head">
+<h2>🎯 Available Tasks</h2>
+<span>Complete & Submit</span>
+</div>
+<div id="allTasks" class="task-list">
+<p class="message">Loading tasks...</p>
+</div>
+</section>
+
+<!-- WALLET -->
+<section id="walletPage" class="hidden">
+<div class="section-head"><h2>🪙 My Wallet</h2></div>
+<div class="card" style="background:linear-gradient(120deg,#39216e,#17132e)">
+<p>YOUR TOTAL POINTS</p>
+<h1 id="walletBalance" style="font-size:36px;margin:12px 0">0</h1>
+<p>Points are credited only after task verification.</p>
+</div>
+<div class="card">
+<h3>Reward Information</h3>
+<p>Your points balance is maintained by the KR EARNING system. Any reward or redemption option will be shown only when officially enabled.</p>
+</div>
+<div class="section-head"><h2>📜 Task History</h2></div>
+<div id="historyList"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="hidden">
+<div class="section-head"><h2>👤 My Profile</h2></div>
+<div class="card profile">
+<div class="avatar">KR</div>
+<div>
+<h3 id="profileName">Guest User</h3>
+<p id="profileEmail">Not logged in</p>
+</div>
+</div>
+<div class="card">
+<h3>Account Details</h3>
+<p>App Name: KR EARNING</p>
+<p>Account Type: User</p>
+<p>Reward System: Task Points</p>
+</div>
+<button class="primary" id="loginButton">SIGN IN / REGISTER</button>
+<button class="primary hidden" id="logoutButton" style="background:#49304b;margin-top:10px">LOG OUT</button>
+</section>
+
+</main>
+
+<footer>© 2026 KR EARNING · Rewards Platform</footer>
+
+<nav class="bottom">
+<button class="nav active" data-page="home"><b>⌂</b>Home</button>
+<button class="nav" data-page="tasks"><b>▣</b>Tasks</button>
+<button class="nav" data-page="wallet"><b>◉</b>Wallet</button>
+<button class="nav" data-page="profile"><b>●</b>Profile</button>
+</nav>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal hidden">
+<div class="modal-box">
+<button class="close" id="closeAuth">×</button>
+<h2 id="authTitle">Welcome Back</h2>
+<p class="message">Sign in to your KR EARNING account.</p>
+<form id="authForm">
+<input class="field" id="authEmail" type="email" placeholder="Email Address" required>
+<input class="field" id="authPassword" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+<button class="primary" id="authSubmit">SIGN IN</button>
+</form>
+<p id="authMessage" class="message"></p>
+<button id="toggleAuth" style="background:none;border:0;color:#c49aff;margin-top:15px;font-size:11px">Create New Account</button>
+</div>
+</div>
+
+<!-- TASK SUBMISSION -->
+<div id="submitModal" class="modal hidden">
+<div class="modal-box">
+<button class="close" id="closeSubmit">×</button>
+<h2>Submit Task</h2>
+<p id="submitTaskTitle" class="message"></p>
+<input id="proofInput" class="field" placeholder="Proof URL or reference">
+<textarea id="proofNote" class="field" placeholder="Describe your completed work"></textarea>
+<button id="sendProof" class="primary">SUBMIT FOR REVIEW</button>
+<p id="submitMessage" class="message"></p>
+</div>
+</div>
+
+<script type="module">
+import {
+ auth,db,ref,set,get,onValue,serverTimestamp,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "./firebase.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let currentTask = null;
+let tasks = {};
+let submissions = {};
+let isRegister = false;
+
+function showMessage(id,message){
+  $(id).textContent = message;
+}
+
+function openAuth(){
+  $("authModal").classList.remove("hidden");
+}
+function closeAuth(){
+  $("authModal").classList.add("hidden");
+}
+
+$("loginButton").onclick = openAuth;
+$("closeAuth").onclick = closeAuth;
+$("closeSubmit").onclick = () => $("submitModal").classList.add("hidden");
+
+$("toggleAuth").onclick = () => {
+  isRegister = !isRegister;
+  $("authTitle").textContent = isRegister ? "Create Account" : "Welcome Back";
+  $("authSubmit").textContent = isRegister ? "REGISTER" : "SIGN IN";
+  $("toggleAuth").textContent = isRegister ? "Already have an account? Sign In" : "Create New Account";
+  showMessage("authMessage","");
+};
+
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  $("authSubmit").disabled = true;
+  showMessage("authMessage","Please wait...");
+
+  try{
+    if(isRegister){
+      const result = await createUserWithEmailAndPassword(auth,email,password);
+      const uid = result.user.uid;
+
+      await set(ref(db,"users/"+uid),{
+        email:email,
+        coins:0,
+        role:"user",
+        createdAt:serverTimestamp()
+      });
+    }else{
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+
+    closeAuth();
+    $("authForm").reset();
+  }catch(error){
+    showMessage("authMessage",error.message);
+  }finally{
+    $("authSubmit").disabled = false;
+  }
+});
+
+$("logoutButton").onclick = async()=>{
+  try{
+    await signOut(auth);
+  }catch(error){
+    alert(error.message);
+  }
+};
+
+// NAVIGATION
+document.querySelectorAll(".nav").forEach(button=>{
+  button.onclick = ()=>{
+    document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+    button.classList.add("active");
+
+    const page = button.dataset.page;
+
+    ["home","tasks","wallet","profile"].forEach(name=>{
+      $(name+"Page").classList.toggle("hidden",name!==page);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+
+// LOAD TASKS
+onValue(ref(db,"tasks"),snapshot=>{
+  tasks = snapshot.val() || {};
+  renderTasks();
+});
+
+function renderTasks(){
+  const activeTasks = Object.entries(tasks).filter(([id,t])=>t && t.active!==false);
+
+  $("taskCount").textContent = activeTasks.length;
+
+  ["homeTasks","allTasks"].forEach(container=>{
+    const list = $(container);
+    list.innerHTML = "";
+
+    if(!activeTasks.length){
+      list.innerHTML = '<p class="message">No tasks available right now.</p>';
+      return;
+    }
+
+    activeTasks.forEach(([id,task])=>{
+      const status = submissions[id]?.status;
+      const card = document.createElement("div");
+      card.className = "task";
+
+      const top = document.createElement("div");
+      top.className = "task-top";
+
+      const info = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = task.title || "Untitled Task";
+      const description = document.createElement("p");
+      description.textContent = task.description || "Complete this task and submit proof.";
+      info.append(title,description);
+
+      const reward = document.createElement("div");
+      reward.className = "reward";
+      reward.textContent = "🪙 "+Number(task.points || 0)+" Points";
+
+      top.append(info,reward);
+      card.append(top);
+
+      if(status){
+        const badge = document.createElement("span");
+        badge.className = "status "+status;
+        badge.textContent = status.toUpperCase();
+        card.append(badge);
+      }else{
+        const button = document.createElement("button");
+        button.textContent = currentUser ? "SUBMIT TASK" : "LOGIN TO PARTICIPATE";
+        button.onclick = ()=>{
+          if(!currentUser){
+            openAuth();
+            return;
+          }
+          currentTask = id;
+          $("submitTaskTitle").textContent = task.title || "Task";
+          $("proofInput").value = "";
+          $("proofNote").value = "";
+          showMessage("submitMessage","");
+          $("submitModal").classList.remove("hidden");
+        };
+        card.append(button);
+      }
+
+      list.append(card);
+    });
+  });
+}
+
+// SUBMIT PROOF
+$("sendProof").onclick = async()=>{
+  if(!currentUser || !currentTask) return;
+
+  const proof = $("proofInput").value.trim();
+  const note = $("proofNote").value.trim();
+
+  if(!proof && !note){
+    showMessage("submitMessage","Please enter proof or describe your work.");
+    return;
+  }
+
+  $("sendProof").disabled = true;
+  showMessage("submitMessage","Submitting...");
+
+  try{
+    const submissionRef = ref(
+      db,"submissions/"+currentUser.uid+"/"+currentTask
+    );
+
+    const old = await get(submissionRef);
+    if(old.exists()){
+      showMessage("submitMessage","You have already submitted this task.");
+      return;
+    }
+
+    await set(submissionRef,{
+      taskId:currentTask,
+      proof:proof,
+      note:note,
+      status:"pending",
+      submittedAt:serverTimestamp()
+    });
+
+    $("submitModal").classList.add("hidden");
+    alert("Task submitted successfully for review.");
+  }catch(error){
+    showMessage("submitMessage",error.message);
+  }finally{
+    $("sendProof").disabled = false;
+  }
+};
+
+// AUTH STATE
+onAuthStateChanged(auth,async user=>{
+  currentUser = user;
+
+  $("loginButton").classList.toggle("hidden",!!user);
+  $("logoutButton").classList.toggle("hidden",!user);
+
+  if(!user){
+    $("welcomeName").textContent = "Guest!";
+    $("headerName").textContent = "Guest";
+    $("profileName").textContent = "Guest User";
+    $("profileEmail").textContent = "Not logged in";
+    $("coinBalance").textContent = "0";
+    $("walletBalance").textContent = "0";
+    $("pendingCount").textContent = "0";
+    $("approvedCount").textContent = "0";
+    $("historyList").innerHTML = "";
+    submissions = {};
+    renderTasks();
+    return;
+  }
+
+  $("headerName").textContent = user.email.split("@")[0];
+  $("welcomeName").textContent = user.email.split("@")[0]+"!";
+  $("profileName").textContent = user.email.split("@")[0];
+  $("profileEmail").textContent = user.email;
+
+  onValue(ref(db,"users/"+user.uid),snapshot=>{
+    const data = snapshot.val() || {};
+    const coins = Number(data.coins || 0);
+    $("coinBalance").textContent = coins;
+    $("walletBalance").textContent = coins;
+  });
+
+  onValue(ref(db,"submissions/"+user.uid),snapshot=>{
+    submissions = snapshot.val() || {};
+    const values = Object.values(submissions);
+
+    $("pendingCount").textContent = values.filter(x=>x.status==="pending").length;
+    $("approvedCount").textContent = values.filter(x=>x.status==="approved").length;
+
+    $("historyList").innerHTML = "";
+
+    if(!values.length){
+      $("historyList").innerHTML = '<p class="message">No task history yet.</p>';
+    }
+
+    Object.entries(submissions).forEach(([id,item])=>{
+      const task = tasks[id] || {};
+      const div = document.createElement("div");
+      div.className = "card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = task.title || "Task";
+      const status = document.createElement("p");
+      status.textContent = "Status: "+(item.status || "pending").toUpperCase();
+
+      div.append(heading,status);
+      $("historyList").append(div);
+    });
+
+    renderTasks();
+  });
+});
+</script>
+
+</body>
+</html>
