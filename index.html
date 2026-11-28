@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>NEXAFLIX</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="topbar"><a class="logo" href="#">NEXA<span>FLIX</span></a><nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a></nav>
+<div class="header-actions"><span id="userLabel"></span><button id="loginOpen" class="btn">Sign in</button><button id="logoutBtn" class="btn secondary hidden">Logout</button></div></header>
+<main id="home">
+<section class="hero"><div class="hero-content"><small>NEXAFLIX ENTERTAINMENT</small><h1>Stories worth<br><span>staying for.</span></h1><p>Discover movies and series added to the NEXAFLIX library.</p><a class="btn" href="#movies">Explore titles</a></div></section>
+<section class="section"><div class="section-head"><h2>Explore the library</h2><input id="searchInput" class="search" type="search" placeholder="Search titles..."></div></section>
+<section class="section" id="movies"><h2>Movies</h2><div id="movieGrid" class="grid"><p class="muted">Loading movies…</p></div></section>
+<section class="section" id="series"><h2>Web Series</h2><div id="seriesGrid" class="grid"><p class="muted">Loading series…</p></div></section>
+<section class="section" id="myList"><div class="section-head"><h2>My List</h2><span class="muted">Sign in to sync favourites</span></div><div id="favouriteGrid" class="grid"><p class="muted">Sign in to view your list.</p></div></section>
+<section class="section" id="profile"><h2>Profile</h2><p id="profileText" class="muted">You are browsing as a guest.</p></section>
+</main><footer>© NEXAFLIX · Only content you own or are licensed to distribute.</footer>
+<nav class="bottom-nav"><a href="#home">⌂<small>Home</small></a><a href="#movies">▣<small>Movies</small></a><a href="#series">▤<small>Series</small></a><a href="#myList">♡<small>My List</small></a><a href="#profile">●<small>Profile</small></a></nav>
+<div id="authModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeAuth">×</button><small class="accent">MEMBER ACCESS</small><h2 id="authTitle">Sign in</h2><form id="authForm"><input id="email" type="email" placeholder="Email address" required><input id="password" type="password" minlength="6" placeholder="Password (min. 6 characters)" required><button class="btn full" id="authSubmit">Sign in</button></form><p id="authMessage" class="muted"></p><button id="toggleAuth" class="text-link">Create an account</button></div></div>
+<div id="detailModal" class="modal hidden"><div class="modal-card detail-card"><button class="close" id="closeDetail">×</button><div id="detailContent"></div></div></div>
+<script type="module" src="app.js"></script></body></html>
