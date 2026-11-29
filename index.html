@@ -40,7 +40,69 @@ main{padding:25px 5%}
 .meta{color:var(--muted);font-size:12px;margin-top:6px}
 .rating{color:#ffc107}
 .load{display:block;margin:30px auto;background:#222;color:white;border:1px solid #444;padding:12px 25px;border-radius:5px}
-footer{text-align:center;color:#888;padding:35px 15px;border-top:1px solid #222;margin-top:40px;font-size:13px}
+.load:hover{background:#333}
+
+/* NEW CINEMAX FOOTER */
+footer{
+ text-align:center;
+ color:#aaa;
+ padding:45px 20px 30px;
+ border-top:1px solid #222;
+ margin-top:55px;
+ background:linear-gradient(180deg,#101010,#090909);
+}
+.footer-logo{
+ font-size:29px;
+ font-weight:900;
+ color:var(--red);
+ margin-bottom:12px;
+}
+.footer-logo span{color:white}
+.footer-title{
+ color:white;
+ font-size:18px;
+ margin-bottom:13px;
+}
+.footer-about{
+ max-width:570px;
+ margin:0 auto;
+ font-size:14px;
+ line-height:1.9;
+ color:#aaa;
+}
+.footer-love{
+ color:var(--red);
+ margin-top:20px;
+ font-weight:bold;
+ font-size:14px;
+}
+.footer-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:22px;
+ margin-top:22px;
+}
+.footer-links a{
+ color:#bbb;
+ text-decoration:none;
+ font-size:13px;
+}
+.footer-links a:hover{color:var(--red)}
+.footer-copy{
+ border-top:1px solid #222;
+ margin-top:25px;
+ padding-top:20px;
+ color:#666;
+ font-size:12px;
+ line-height:1.8;
+}
+.footer-credit{
+ color:#777;
+ font-size:11px;
+ margin-top:10px;
+}
+
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:none;overflow-y:auto;padding:25px 12px}
 .overlay.show{display:block}
 .modal{max-width:850px;margin:25px auto;background:#171717;border-radius:12px;overflow:hidden;position:relative}
@@ -53,6 +115,7 @@ footer{text-align:center;color:#888;padding:35px 15px;border-top:1px solid #222;
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tag{background:#292929;padding:6px 10px;border-radius:20px;font-size:12px;color:#ddd}
 #status{text-align:center;color:#aaa;padding:25px}
+
 @media(max-width:650px){
 header{flex-wrap:wrap;padding:13px 4%}
 nav{order:3;width:100%;justify-content:space-between}
@@ -104,9 +167,44 @@ main{padding:15px 4%}
  <button class="load" id="loadMore" onclick="nextPage()" hidden>Load More</button>
 </main>
 
+<!-- UPDATED CINEMAX FOOTER -->
 <footer>
- <p>CINEMAX - Your Movie Discovery Platform</p>
- <p style="margin-top:10px">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+
+ <div class="footer-logo">
+  CINE<span>MAX</span>
+ </div>
+
+ <h3 class="footer-title">
+  Your Ultimate Movie Destination
+ </h3>
+
+ <p class="footer-about">
+  Welcome to CINEMAX! Discover the world of cinema
+  in one place. Explore trending movies, popular releases,
+  top-rated films, upcoming movies and detailed movie
+  information. Find your next favorite movie and enjoy
+  discovering amazing stories from around the world.
+ </p>
+
+ <p class="footer-love">
+  Made with ❤️ for Movie Lovers
+ </p>
+
+ <div class="footer-links">
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Home</a>
+  <a href="#" onclick="loadCategory('popular');window.scrollTo({top:0,behavior:'smooth'});return false;">Popular Movies</a>
+  <a href="#" onclick="loadCategory('top_rated');window.scrollTo({top:0,behavior:'smooth'});return false;">Top Rated</a>
+  <a href="#" onclick="loadCategory('upcoming');window.scrollTo({top:0,behavior:'smooth'});return false;">Upcoming</a>
+ </div>
+
+ <div class="footer-copy">
+  © 2026 CINEMAX. All Rights Reserved.
+  <p class="footer-credit">
+   Movie data and images provided by TMDB.
+   This product uses the TMDB API but is not endorsed or certified by TMDB.
+  </p>
+ </div>
+
 </footer>
 
 <div class="overlay" id="overlay" onclick="closeOutside(event)">
@@ -123,12 +221,13 @@ main{padding:15px 4%}
 </div>
 
 <script>
+
 /* =====================================
    TMDB API CONFIGURATION
    Paste your NEW V3 API KEY below
 ===================================== */
 
-const API_KEY = "b33a7841e33c4c8c74b90d4802406f4f";
+const API_KEY = "PASTE_YOUR_NEW_TMDB_V3_API_KEY_HERE";
 
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/w500";
@@ -146,6 +245,7 @@ const statusBox = document.getElementById("status");
 const loadBtn = document.getElementById("loadMore");
 
 async function api(path,params={}) {
+
  if(!API_KEY || API_KEY.includes("PASTE_YOUR")){
   throw new Error("Please add your TMDB V3 API Key in the code.");
  }
@@ -187,6 +287,7 @@ function escapeHTML(value){
 }
 
 function renderMovies(movies,append=false){
+
  if(!append)grid.innerHTML="";
 
  if(!movies||movies.length===0){
@@ -197,6 +298,7 @@ function renderMovies(movies,append=false){
  hideStatus();
 
  movies.forEach(movie=>{
+
   const card=document.createElement("div");
   card.className="movie";
 
@@ -213,15 +315,18 @@ function renderMovies(movies,append=false){
   meta.className="meta";
 
   const year=(movie.release_date||"").slice(0,4);
+
   meta.innerHTML=`<span class="rating">★ ${Number(movie.vote_average||0).toFixed(1)}</span> · ${escapeHTML(year||"N/A")}`;
 
   card.append(img,title,meta);
   card.addEventListener("click",()=>showDetails(movie.id));
   grid.appendChild(card);
+
  });
 }
 
 async function loadCategory(category){
+
  currentCategory=category;
  currentQuery="";
  currentGenre="";
@@ -235,28 +340,34 @@ async function loadCategory(category){
  category==="top_rated"?"Top Rated Movies":"Upcoming Movies";
 
  updateGenreButtons(document.querySelector("#genreFilters button"));
+
  await loadMovies(false);
 }
 
 async function loadMovies(append=false){
+
  const thisRequest=++requestNumber;
 
  if(!append)showStatus("Loading movies...");
  loadBtn.hidden=true;
 
  try{
+
   let path,params={page:currentPage};
 
   if(currentQuery){
    path="/search/movie";
    params.query=currentQuery;
-  }else if(currentGenre){
+  }
+  else if(currentGenre){
    path="/discover/movie";
    params.with_genres=currentGenre;
    params.sort_by="popularity.desc";
-  }else if(currentCategory==="trending"){
+  }
+  else if(currentCategory==="trending"){
    path="/trending/movie/week";
-  }else{
+  }
+  else{
    path="/movie/"+currentCategory;
   }
 
@@ -265,19 +376,25 @@ async function loadMovies(append=false){
   if(thisRequest!==requestNumber)return;
 
   totalPages=Math.min(data.total_pages||1,500);
+
   renderMovies(data.results,append);
+
   loadBtn.hidden=currentPage>=totalPages;
 
  }catch(error){
+
   if(thisRequest!==requestNumber)return;
+
   showStatus(error.message);
  }
 }
 
 async function searchMovies(event){
+
  event.preventDefault();
 
  const value=document.getElementById("searchInput").value.trim();
+
  if(!value)return;
 
  currentQuery=value;
@@ -287,27 +404,36 @@ async function searchMovies(event){
  document.getElementById("sectionTitle").textContent="Search Results: "+value;
 
  updateGenreButtons(null);
+
  await loadMovies(false);
 }
 
 async function nextPage(){
+
  if(currentPage>=totalPages)return;
+
  currentPage++;
+
  await loadMovies(true);
 }
 
 async function loadGenres(){
+
  try{
+
   const data=await api("/genre/movie/list");
+
   const container=document.getElementById("genreFilters");
 
   container.innerHTML="";
 
   const all=document.createElement("button");
+
   all.textContent="All";
   all.className="active";
 
   all.onclick=()=>{
+
    currentGenre="";
    currentQuery="";
    currentCategory="trending";
@@ -317,16 +443,20 @@ async function loadGenres(){
    document.getElementById("sectionTitle").textContent="Trending Movies";
 
    updateGenreButtons(all);
+
    loadMovies(false);
   };
 
   container.appendChild(all);
 
   data.genres.slice(0,7).forEach(genre=>{
+
    const btn=document.createElement("button");
+
    btn.textContent=genre.name;
 
    btn.onclick=()=>{
+
     currentGenre=String(genre.id);
     currentQuery="";
     currentPage=1;
@@ -335,6 +465,7 @@ async function loadGenres(){
     document.getElementById("sectionTitle").textContent=genre.name+" Movies";
 
     updateGenreButtons(btn);
+
     loadMovies(false);
    };
 
@@ -342,11 +473,13 @@ async function loadGenres(){
   });
 
  }catch(error){
+
   console.error("Genre loading failed:",error);
  }
 }
 
 function updateGenreButtons(active){
+
  document.querySelectorAll("#genreFilters button")
  .forEach(btn=>btn.classList.remove("active"));
 
@@ -354,7 +487,9 @@ function updateGenreButtons(active){
 }
 
 async function showDetails(id){
+
  const overlay=document.getElementById("overlay");
+
  overlay.classList.add("show");
 
  document.getElementById("modalTitle").textContent="Loading...";
@@ -364,6 +499,7 @@ async function showDetails(id){
  document.getElementById("modalBg").style.backgroundImage="none";
 
  try{
+
   const movie=await api(`/movie/${id}`,{
    append_to_response:"credits,videos"
   });
@@ -378,6 +514,7 @@ async function showDetails(id){
    `url("${BACKDROP+movie.backdrop_path}")`:"none";
 
   const tags=document.getElementById("modalTags");
+
   tags.innerHTML="";
 
   [
@@ -386,9 +523,12 @@ async function showDetails(id){
    "★ "+Number(movie.vote_average||0).toFixed(1),
    ...(movie.genres||[]).map(g=>g.name)
   ].filter(Boolean).forEach(value=>{
+
    const tag=document.createElement("span");
+
    tag.className="tag";
    tag.textContent=value;
+
    tags.appendChild(tag);
   });
 
@@ -402,30 +542,39 @@ async function showDetails(id){
    "Director: "+director+" | Cast: "+(cast||"N/A");
 
  }catch(error){
+
   document.getElementById("modalTitle").textContent="Unable to load movie";
+
   document.getElementById("modalOverview").textContent=error.message;
  }
 }
 
 function closeModal(){
+
  document.getElementById("overlay").classList.remove("show");
 }
 
 function closeOutside(event){
+
  if(event.target.id==="overlay")closeModal();
 }
 
 document.addEventListener("keydown",event=>{
+
  if(event.key==="Escape")closeModal();
 });
 
 async function init(){
+
  showStatus("Connecting to TMDB...");
+
  await loadGenres();
+
  await loadCategory("trending");
 }
 
 init();
+
 </script>
 
 </body>
